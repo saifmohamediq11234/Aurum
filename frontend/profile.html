@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Profile &amp; Connections</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="profile">
+  <header class="mobile-topbar">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button id="mobile-menu-toggle" type="button" class="btn btn-outline btn-sm">☰</button>
+      <span class="brand-wordmark" style="font-size: 1.1rem;" data-i18n="brand_name">AURUM</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button id="mobile-search-trigger" type="button" class="btn btn-ghost btn-sm" aria-label="Search">🔍</button>
+      <button id="mobile-notif-trigger" type="button" class="btn btn-ghost btn-sm">
+        🔔 <span id="mobile-notif-badge" class="badge-red hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Persistent Sidebar -->
+    <aside id="left-sidebar" class="left-sidebar card">
+      <div class="brand-crest" style="margin-bottom: 4px;">
+        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1rem;">A</div>
+        <div>
+          <div class="brand-wordmark" style="font-size: 1.15rem;" data-i18n="brand_name">AURUM</div>
+          <div class="brand-sub" data-i18n="brand_tagline">Sovereign Social</div>
+        </div>
+      </div>
+
+      <div id="global-search-wrap" class="global-search-wrap">
+        <div class="global-search-input-box">
+          <span class="global-search-icon">🔍</span>
+          <input
+            id="global-search-input"
+            class="input global-search-input"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="global_search_placeholder"
+            placeholder="Search users, groups, posts..."
+          />
+        </div>
+        <div id="global-search-results" class="global-search-results hidden"></div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-user-avatar"></div>
+        <div class="sidebar-user-meta">
+          <div id="sidebar-user-name" class="sidebar-user-name">...</div>
+          <div class="sidebar-user-status">
+            <span class="online-dot-inline"></span>
+            <span data-i18n="online">Online</span>
+            <span id="sidebar-user-rank" class="rank-badge hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/home.html" class="nav-item" data-nav="home">
+          <span class="nav-item-left"><span class="nav-icon">🏠</span><span data-i18n="nav_home">Home</span></span>
+        </a>
+        <a href="/messages.html" class="nav-item" data-nav="messages">
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span data-i18n="nav_messenger">Messenger</span></span>
+          <span id="nav-msg-badge" class="badge-red hidden">0</span>
+        </a>
+        <a href="/groups.html" class="nav-item" data-nav="groups">
+          <span class="nav-item-left"><span class="nav-icon">🛡️</span><span data-i18n="nav_groups">Groups</span></span>
+        </a>
+        <a href="/profile.html" class="nav-item active" data-nav="profile">
+          <span class="nav-item-left"><span class="nav-icon">👤</span><span data-i18n="nav_profile">Profile</span></span>
+        </a>
+
+        <div class="notif-wrapper">
+          <button id="notif-bell-btn" type="button" class="nav-item">
+            <span class="nav-item-left"><span class="nav-icon">🔔</span><span data-i18n="notifications_title">Notifications</span></span>
+            <span id="notif-badge" class="badge-red hidden">0</span>
+          </button>
+
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-header">
+              <strong style="color: var(--gold-bright);" data-i18n="notifications_title">Notifications</strong>
+              <button id="notif-mark-read-btn" type="button" class="btn btn-outline btn-xs" data-i18n="notifications_mark_read">
+                Mark all read
+              </button>
+            </div>
+            <div id="notif-list" class="notif-list">
+              <div class="empty-state" data-i18n="notifications_empty">No notifications yet.</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm" style="width: 100%;" data-i18n="nav_logout">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <div class="page-header-bar">
+        <h1 class="page-title" data-i18n="profile_title">Profile &amp; Connections</h1>
+      </div>
+
+      <!-- Profile Hero Card -->
+      <section class="card profile-hero">
+        <div class="profile-hero-left">
+          <div id="profile-avatar-wrap"></div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <h2 id="profile-display-name" style="margin: 0; font-size: 1.35rem;">...</h2>
+              <span id="profile-rank-badge" class="rank-badge hidden"></span>
+              <span id="profile-online-badge" class="badge badge-dark">...</span>
+            </div>
+            <p id="profile-bio-display" style="margin: 6px 0 0; color: var(--text-secondary); font-size: 0.92rem;"></p>
+          </div>
+        </div>
+
+        <div id="profile-other-actions" class="hidden" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+      </section>
+
+      <!-- Own Profile Edit Card -->
+      <section id="profile-edit-card" class="card hidden" style="padding: 20px;">
+        <h3 style="margin: 0 0 14px; color: var(--gold-bright);" data-i18n="profile_edit_title">Edit Identity</h3>
+        <div id="profile-edit-error" class="error-banner hidden"></div>
+
+        <form id="profile-edit-form">
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap;">
+            <input id="profile-avatar-input" type="file" accept="image/*" class="hidden" />
+            <button id="profile-avatar-btn" type="button" class="btn btn-outline btn-sm" data-i18n="profile_avatar_btn">
+              Change Avatar
+            </button>
+            <span id="profile-avatar-status" style="font-size: 0.82rem; color: var(--gold-primary);"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-nickname-input" data-i18n="profile_nickname_label">Nickname</label>
+            <input id="profile-nickname-input" class="input" type="text" maxlength="32" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="profile-bio-input" data-i18n="profile_bio_label">Bio</label>
+            <textarea
+              id="profile-bio-input"
+              class="textarea"
+              maxlength="500"
+              data-i18n-placeholder="profile_bio_placeholder"
+              placeholder="Tell the network a bit about yourself..."
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-i18n="profile_recovery_label">Your Recovery Code</label>
+            <div class="recovery-code-display" style="margin: 0;">
+              <span id="profile-recovery-code" class="recovery-code-value" style="font-size: 1.1rem;">•••••••</span>
+              <div style="display: flex; gap: 8px;">
+                <button id="profile-recovery-toggle" type="button" class="btn btn-ghost btn-xs" data-i18n="profile_recovery_reveal">
+                  Reveal
+                </button>
+                <button id="profile-recovery-copy" type="button" class="btn btn-outline btn-xs" data-i18n="copy">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-security-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+              <span class="form-label" style="margin: 0;" data-i18n="profile_security_title">Account Recovery Security Question</span>
+              <span id="profile-security-status" class="badge badge-dark">Not set</span>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="form-label" for="profile-security-question" data-i18n="security_question_label">Secret Security Question</label>
+              <select id="profile-security-question" class="select">
+                <option value="" data-i18n="security_question_choose">Choose a security question...</option>
+                <option value="favorite_number" data-i18n="security_question_fav_number">What is your favorite number?</option>
+                <option value="birth_city" data-i18n="security_question_city">What city were you born in?</option>
+                <option value="secret_code_word" data-i18n="security_question_secret_word">What is your secret code word?</option>
+                <option value="first_school" data-i18n="security_question_school">What was the name of your first school?</option>
+                <option value="first_pet" data-i18n="security_question_pet">What was the name of your first pet?</option>
+                <option value="childhood_nickname" data-i18n="security_question_nickname">What was your childhood nickname?</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 4px;">
+              <label class="form-label" for="profile-security-answer" data-i18n="security_answer_label">Secret Answer</label>
+              <input
+                id="profile-security-answer"
+                class="input"
+                type="password"
+                maxlength="128"
+                autocomplete="off"
+                data-i18n-placeholder="security_answer_placeholder"
+                placeholder="Enter a new answer to set or update..."
+              />
+              <div class="form-hint" data-i18n="profile_security_hint">Set or update your security question and enter a new answer to save changes.</div>
+            </div>
+          </div>
+
+          <button id="profile-save-btn" type="submit" class="btn btn-gold" data-i18n="profile_save_btn">
+            Save Changes
+          </button>
+        </form>
+      </section>
+
+      <!-- Connections Tabs Card (Own Profile) -->
+      <section id="profile-connections-card" class="card hidden" style="padding: 18px;">
+        <div class="feed-tabs" style="margin-bottom: 16px; flex-wrap: wrap;">
+          <button type="button" class="tab-pill active" data-conn-tab="friends">
+            <span data-i18n="profile_tab_friends">My Friends</span> (<span id="count-friends">0</span>)
+          </button>
+          <button type="button" class="tab-pill" data-conn-tab="received">
+            <span data-i18n="profile_tab_received">Received Requests</span> (<span id="count-received">0</span>)
+          </button>
+          <button type="button" class="tab-pill" data-conn-tab="sent">
+            <span data-i18n="profile_tab_sent">Sent Requests</span> (<span id="count-sent">0</span>)
+          </button>
+          <button type="button" class="tab-pill" data-conn-tab="blocked">
+            <span data-i18n="profile_tab_blocked">Blocked Users</span> (<span id="count-blocked">0</span>)
+          </button>
+        </div>
+
+        <div id="connections-list" class="connections-list"></div>
+      </section>
+
+      <!-- User's Posts & Saved Bookmarks -->
+      <section style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <h3 id="profile-posts-heading" style="margin: 4px 0 0; color: var(--gold-bright);" data-i18n="profile_posts_title">Posts</h3>
+          <div id="profile-posts-tabs" class="feed-tabs hidden" style="min-width: 240px;">
+            <button type="button" class="tab-pill active" data-profile-posts-tab="posts" data-i18n="profile_tab_posts">Posts</button>
+            <button type="button" class="tab-pill" data-profile-posts-tab="saved">🔖 <span data-i18n="profile_tab_saved">Saved Posts</span></button>
+          </div>
+        </div>
+        <div id="profile-posts-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+      </section>
+
+      <!-- Danger Zone / Panic Account Nuke (Own Profile) -->
+      <section id="profile-nuke-card" class="card danger-zone-card hidden">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div style="min-width: 0; flex: 1;">
+            <h3 style="margin: 0 0 6px; color: #fca5a5;" data-i18n="profile_nuke_title">Danger Zone — Panic Account Nuke</h3>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--text-secondary);" data-i18n="profile_nuke_desc">
+              Immediately and permanently erase your account, all posts, comments, bookmarks, and messages. This action cannot be undone.
+            </p>
+          </div>
+          <button id="nuke-account-btn" type="button" class="btn btn-nuke" data-i18n="profile_nuke_btn">
+            Nuke Account
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title"></h2>
+      </div>
+      <p id="confirm-modal-body" style="margin: 0 0 18px; color: var(--text-secondary);"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="confirm-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="btn btn-danger btn-sm" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Confirmation Modal for Nuke Account -->
+  <div id="nuke-final-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 440px; border-color: var(--danger-border);">
+      <div class="modal-header">
+        <h2 class="modal-title" style="color: #fca5a5;">FINAL CONFIRMATION: Nuke Account?</h2>
+      </div>
+      <p style="margin: 0 0 18px; color: var(--text-secondary); font-size: 0.92rem;">
+        Your nickname, recovery code, profile, posts, comments, bookmarks, direct messages, and group messages will be wiped from AURUM immediately and irreversibly.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+        <button id="nuke-final-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="nuke-final-confirm-btn" type="button" class="btn btn-nuke btn-sm">Yes, Permanently Nuke Account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/emoji.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

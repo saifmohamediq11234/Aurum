@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Groups</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="groups">
+  <header class="mobile-topbar">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button id="mobile-menu-toggle" type="button" class="btn btn-outline btn-sm">☰</button>
+      <span class="brand-wordmark" style="font-size: 1.1rem;" data-i18n="brand_name">AURUM</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button id="mobile-search-trigger" type="button" class="btn btn-ghost btn-sm" aria-label="Search">🔍</button>
+      <button id="mobile-notif-trigger" type="button" class="btn btn-ghost btn-sm">
+        🔔 <span id="mobile-notif-badge" class="badge-red hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Persistent Sidebar -->
+    <aside id="left-sidebar" class="left-sidebar card">
+      <div class="brand-crest" style="margin-bottom: 4px;">
+        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1rem;">A</div>
+        <div>
+          <div class="brand-wordmark" style="font-size: 1.15rem;" data-i18n="brand_name">AURUM</div>
+          <div class="brand-sub" data-i18n="brand_tagline">Sovereign Social</div>
+        </div>
+      </div>
+
+      <div id="global-search-wrap" class="global-search-wrap">
+        <div class="global-search-input-box">
+          <span class="global-search-icon">🔍</span>
+          <input
+            id="global-search-input"
+            class="input global-search-input"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="global_search_placeholder"
+            placeholder="Search users, groups, posts..."
+          />
+        </div>
+        <div id="global-search-results" class="global-search-results hidden"></div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-user-avatar"></div>
+        <div class="sidebar-user-meta">
+          <div id="sidebar-user-name" class="sidebar-user-name">...</div>
+          <div class="sidebar-user-status">
+            <span class="online-dot-inline"></span>
+            <span data-i18n="online">Online</span>
+            <span id="sidebar-user-rank" class="rank-badge hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/home.html" class="nav-item" data-nav="home">
+          <span class="nav-item-left"><span class="nav-icon">🏠</span><span data-i18n="nav_home">Home</span></span>
+        </a>
+        <a href="/messages.html" class="nav-item" data-nav="messages">
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span data-i18n="nav_messenger">Messenger</span></span>
+          <span id="nav-msg-badge" class="badge-red hidden">0</span>
+        </a>
+        <a href="/groups.html" class="nav-item active" data-nav="groups">
+          <span class="nav-item-left"><span class="nav-icon">🛡️</span><span data-i18n="nav_groups">Groups</span></span>
+        </a>
+        <a href="/profile.html" class="nav-item" data-nav="profile">
+          <span class="nav-item-left"><span class="nav-icon">👤</span><span data-i18n="nav_profile">Profile</span></span>
+        </a>
+
+        <div class="notif-wrapper">
+          <button id="notif-bell-btn" type="button" class="nav-item">
+            <span class="nav-item-left"><span class="nav-icon">🔔</span><span data-i18n="notifications_title">Notifications</span></span>
+            <span id="notif-badge" class="badge-red hidden">0</span>
+          </button>
+
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-header">
+              <strong style="color: var(--gold-bright);" data-i18n="notifications_title">Notifications</strong>
+              <button id="notif-mark-read-btn" type="button" class="btn btn-outline btn-xs" data-i18n="notifications_mark_read">
+                Mark all read
+              </button>
+            </div>
+            <div id="notif-list" class="notif-list">
+              <div class="empty-state" data-i18n="notifications_empty">No notifications yet.</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm" style="width: 100%;" data-i18n="nav_logout">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <!-- Groups Directory View -->
+      <section id="groups-directory-view" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="page-header-bar">
+          <h1 class="page-title" data-i18n="groups_title">Public &amp; Private Circles</h1>
+          <button id="open-create-group-btn" type="button" class="btn btn-gold" data-i18n="groups_create_btn">
+            + Create Group
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <div class="feed-tabs" style="flex: 2; min-width: 260px;">
+            <button type="button" class="tab-pill active" data-group-filter="all" data-i18n="groups_tab_all">All Groups</button>
+            <button type="button" class="tab-pill" data-group-filter="mine" data-i18n="groups_tab_mine">My Groups</button>
+            <button type="button" class="tab-pill" data-group-filter="public" data-i18n="groups_tab_public">Public</button>
+            <button type="button" class="tab-pill" data-group-filter="private" data-i18n="groups_tab_private">Private</button>
+          </div>
+          <input
+            id="groups-search-input"
+            class="input"
+            type="text"
+            style="flex: 1; min-width: 200px;"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Search..."
+          />
+        </div>
+
+        <div id="groups-grid" class="groups-grid">
+          <div class="card empty-state" data-i18n="loading">Loading...</div>
+        </div>
+      </section>
+
+      <!-- Active Group Workspace View -->
+      <section id="group-workspace-view" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+          <button id="group-back-btn" type="button" class="btn btn-outline btn-sm">
+            ← <span data-i18n="groups_btn_back">All Groups</span>
+          </button>
+        </div>
+
+        <div class="card group-workspace">
+          <div id="group-ws-banner" class="group-workspace-banner"></div>
+
+          <div class="group-workspace-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <h1 id="group-ws-name" class="page-title" style="font-size: 1.35rem;"></h1>
+                <span id="group-ws-type-badge" class="badge badge-gold"></span>
+              </div>
+              <p id="group-ws-desc" style="margin: 6px 0 4px; color: var(--text-secondary); font-size: 0.92rem;"></p>
+              <div id="group-ws-meta" style="font-size: 0.8rem; color: var(--text-muted);"></div>
+            </div>
+
+            <div id="group-ws-actions" style="display: flex; gap: 8px;"></div>
+          </div>
+
+          <!-- Locked View for Non-Members -->
+          <div id="group-locked-box" class="empty-state hidden" style="padding: 48px 24px;">
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">🔒</div>
+            <h3 style="margin: 0 0 8px; color: var(--gold-bright);" data-i18n="groups_locked_title">Private Group</h3>
+            <p style="margin: 0 auto 18px; max-width: 440px; color: var(--text-secondary);" data-i18n="groups_locked_desc">
+              Content and chat are hidden from non-members. Request to join to gain access once approved by an admin.
+            </p>
+            <div id="group-locked-action"></div>
+          </div>
+
+          <!-- Accessible Group Content (Chat, Members, Manage) -->
+          <div id="group-accessible-box" class="hidden">
+            <div class="feed-tabs" style="border-radius: 0; border-inline: none; border-top: none;">
+              <button id="group-tab-btn-chat" type="button" class="tab-pill active" data-ws-tab="chat" data-i18n="groups_tab_chat">
+                Group Chat
+              </button>
+              <button id="group-tab-btn-members" type="button" class="tab-pill" data-ws-tab="members" data-i18n="groups_tab_members">
+                Members
+              </button>
+              <button id="group-tab-btn-manage" type="button" class="tab-pill hidden" data-ws-tab="manage">
+                <span data-i18n="groups_tab_manage">Manage</span>
+                <span id="group-manage-req-badge" class="badge-red hidden">0</span>
+              </button>
+            </div>
+
+            <!-- Chat Tab -->
+            <div id="group-tab-chat" class="group-chat-box">
+              <div id="group-pinned-banner" class="pinned-banner hidden">
+                <div id="group-pinned-jump" class="pinned-banner-body">
+                  <span class="pinned-banner-tag">📌 <span data-i18n="groups_pinned_label">Pinned Announcement</span></span>
+                  <div class="pinned-banner-text">
+                    <strong id="group-pinned-author" style="color: var(--gold-bright);"></strong>
+                    <span id="group-pinned-snippet"></span>
+                  </div>
+                </div>
+                <button id="group-unpin-btn" type="button" class="btn btn-ghost btn-xs hidden" data-i18n="groups_unpin_btn">Unpin</button>
+              </div>
+              <div id="group-messages-list" class="chat-messages"></div>
+              <div id="group-typing-bar" class="typing-bar hidden">
+                <span class="typing-dots"><span></span><span></span><span></span></span>
+                <span id="group-typing-text"></span>
+              </div>
+              <div id="group-image-preview" class="image-preview-box hidden" style="margin: 0 16px 8px;">
+                <img id="group-image-img" src="" alt="Preview" style="max-height: 150px;" />
+                <div class="image-preview-meta">
+                  <span id="group-image-info"></span>
+                  <button id="group-image-remove" type="button" class="btn btn-danger btn-xs" data-i18n="delete">Delete</button>
+                </div>
+              </div>
+              <div id="group-reply-preview" class="reply-quote-preview hidden">
+                <div class="reply-quote-preview-body">
+                  <span id="group-reply-author" class="reply-quote-author"></span>
+                  <span id="group-reply-snippet" class="reply-quote-snippet"></span>
+                </div>
+                <button id="group-reply-cancel" type="button" class="btn btn-ghost btn-xs" aria-label="Cancel reply">✕</button>
+              </div>
+              <div id="group-recording-bar" class="voice-recording-bar hidden">
+                <div class="voice-recording-status">
+                  <span class="voice-rec-dot"></span>
+                  <span>Recording Voice Note</span>
+                  <strong id="group-recording-timer">0:00</strong>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button id="group-voice-cancel-btn" type="button" class="btn btn-ghost btn-xs">✕ Cancel</button>
+                  <button id="group-voice-send-btn" type="button" class="btn btn-gold btn-xs">✓ Send</button>
+                </div>
+              </div>
+              <form id="group-chat-form" class="chat-composer">
+                <input id="group-image-input" type="file" accept="image/*" class="hidden" />
+                <button id="group-image-btn" type="button" class="btn btn-outline btn-sm" title="Photo">🖼️</button>
+                <button id="group-voice-btn" type="button" class="btn btn-outline btn-sm" title="Record Voice Note">🎤</button>
+                <div class="emoji-input-wrap chat-emoji-wrap">
+                  <input
+                    id="group-chat-input"
+                    class="input"
+                    type="text"
+                    autocomplete="off"
+                    data-i18n-placeholder="groups_chat_placeholder"
+                    placeholder="Message the group..."
+                  />
+                  <button id="group-chat-emoji-btn" type="button" class="btn btn-outline btn-sm emoji-picker-trigger" data-i18n-aria="emoji_picker_label" aria-label="Choose an emoji" aria-expanded="false">😊</button>
+                  <div id="group-chat-emoji-picker" class="emoji-picker hidden" role="group" aria-label="Choose an emoji"></div>
+                </div>
+                <button id="group-chat-send-btn" type="submit" class="btn btn-gold btn-sm" data-i18n="messenger_send_btn">
+                  Send
+                </button>
+              </form>
+            </div>
+
+            <!-- Members Tab -->
+            <div id="group-tab-members" class="hidden" style="padding: 18px;">
+              <div id="group-members-list" class="connections-list"></div>
+            </div>
+
+            <!-- Manage Tab (Owner & Admins only) -->
+            <div id="group-tab-manage" class="hidden" style="padding: 18px; display: flex; flex-direction: column; gap: 20px;">
+              <div>
+                <h3 style="margin: 0 0 10px; color: var(--gold-bright);" data-i18n="groups_manage_requests">
+                  Pending Join Requests
+                </h3>
+                <div id="group-pending-requests-list" class="connections-list"></div>
+              </div>
+              <div>
+                <h3 style="margin: 0 0 10px; color: var(--gold-bright);" data-i18n="groups_manage_members">
+                  Member Roles &amp; Moderation
+                </h3>
+                <div id="group-manage-members-list" class="connections-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div id="create-group-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="groups_modal_title">Create New Group</h2>
+        <button id="create-group-close-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="close">Close</button>
+      </div>
+      <form id="create-group-form">
+        <div class="form-group">
+          <label class="form-label" for="group-name-input" data-i18n="groups_modal_name_label">Group Name</label>
+          <input
+            id="group-name-input"
+            class="input"
+            type="text"
+            maxlength="80"
+            required
+            data-i18n-placeholder="groups_modal_name_placeholder"
+            placeholder="Enter group name..."
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="group-desc-input" data-i18n="groups_modal_desc_label">Description</label>
+          <textarea
+            id="group-desc-input"
+            class="textarea"
+            data-i18n-placeholder="groups_modal_desc_placeholder"
+            placeholder="What is this circle about?"
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="group-type-select" data-i18n="groups_modal_type_label">Privacy Type</label>
+          <select id="group-type-select" class="select">
+            <option value="public" data-i18n="groups_modal_public_opt">Public — Anyone can join and chat immediately</option>
+            <option value="private" data-i18n="groups_modal_private_opt">Private — Content hidden; requires admin approval</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="group-cover-input" data-i18n="groups_modal_cover_label">Cover Image (Optional)</label>
+          <input id="group-cover-input" class="input" type="file" accept="image/*" />
+          <div id="group-cover-preview" class="image-preview-box hidden">
+            <img id="group-cover-img" src="" alt="Cover preview" style="max-height: 150px;" />
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button id="create-group-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+          <button id="create-group-submit-btn" type="submit" class="btn btn-gold btn-sm" data-i18n="groups_modal_submit">
+            Create Group
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title"></h2>
+      </div>
+      <p id="confirm-modal-body" style="margin: 0 0 18px; color: var(--text-secondary);"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="confirm-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="btn btn-danger btn-sm" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/emoji.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

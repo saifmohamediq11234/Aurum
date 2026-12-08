@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Live Feed</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="home">
+  <!-- Mobile Top Bar -->
+  <header class="mobile-topbar">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button id="mobile-menu-toggle" type="button" class="btn btn-outline btn-sm">☰</button>
+      <span class="brand-wordmark" style="font-size: 1.1rem;" data-i18n="brand_name">AURUM</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button id="mobile-search-trigger" type="button" class="btn btn-ghost btn-sm" aria-label="Search">🔍</button>
+      <button id="mobile-notif-trigger" type="button" class="btn btn-ghost btn-sm">
+        🔔 <span id="mobile-notif-badge" class="badge-red hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout home-grid">
+    <!-- Left Persistent Sidebar -->
+    <aside id="left-sidebar" class="left-sidebar card">
+      <div class="brand-crest" style="margin-bottom: 4px;">
+        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1rem;">A</div>
+        <div>
+          <div class="brand-wordmark" style="font-size: 1.15rem;" data-i18n="brand_name">AURUM</div>
+          <div class="brand-sub" data-i18n="brand_tagline">Sovereign Social</div>
+        </div>
+      </div>
+
+      <div id="global-search-wrap" class="global-search-wrap">
+        <div class="global-search-input-box">
+          <span class="global-search-icon">🔍</span>
+          <input
+            id="global-search-input"
+            class="input global-search-input"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="global_search_placeholder"
+            placeholder="Search users, groups, posts..."
+          />
+        </div>
+        <div id="global-search-results" class="global-search-results hidden"></div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-user-avatar"></div>
+        <div class="sidebar-user-meta">
+          <div id="sidebar-user-name" class="sidebar-user-name">...</div>
+          <div class="sidebar-user-status">
+            <span class="online-dot-inline"></span>
+            <span data-i18n="online">Online</span>
+            <span id="sidebar-user-rank" class="rank-badge hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/home.html" class="nav-item active" data-nav="home">
+          <span class="nav-item-left"><span class="nav-icon">🏠</span><span data-i18n="nav_home">Home</span></span>
+        </a>
+        <a href="/messages.html" class="nav-item" data-nav="messages">
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span data-i18n="nav_messenger">Messenger</span></span>
+          <span id="nav-msg-badge" class="badge-red hidden">0</span>
+        </a>
+        <a href="/groups.html" class="nav-item" data-nav="groups">
+          <span class="nav-item-left"><span class="nav-icon">🛡️</span><span data-i18n="nav_groups">Groups</span></span>
+        </a>
+        <a href="/profile.html" class="nav-item" data-nav="profile">
+          <span class="nav-item-left"><span class="nav-icon">👤</span><span data-i18n="nav_profile">Profile</span></span>
+        </a>
+
+        <div class="notif-wrapper">
+          <button id="notif-bell-btn" type="button" class="nav-item">
+            <span class="nav-item-left"><span class="nav-icon">🔔</span><span data-i18n="notifications_title">Notifications</span></span>
+            <span id="notif-badge" class="badge-red hidden">0</span>
+          </button>
+
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-header">
+              <strong style="color: var(--gold-bright);" data-i18n="notifications_title">Notifications</strong>
+              <button id="notif-mark-read-btn" type="button" class="btn btn-outline btn-xs" data-i18n="notifications_mark_read">
+                Mark all read
+              </button>
+            </div>
+            <div id="notif-list" class="notif-list">
+              <div class="empty-state" data-i18n="notifications_empty">No notifications yet.</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm" style="width: 100%;" data-i18n="nav_logout">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Live Feed -->
+    <main class="main-column">
+      <!-- Dismissible Recovery Code Reminder Banner -->
+      <div id="home-recovery-banner" class="recovery-banner hidden">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 0.88rem;" data-i18n="recovery_banner_prefix">Save your Recovery Code:</span>
+          <strong id="home-recovery-code-text" style="color: var(--gold-bright); letter-spacing: 0.1em;"></strong>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="home-recovery-copy-btn" type="button" class="btn btn-outline btn-xs" data-i18n="copy">Copy</button>
+          <button id="home-recovery-dismiss-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="recovery_banner_dismiss">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- Post Composer -->
+      <section class="composer-card card">
+        <div class="composer-top">
+          <div id="composer-avatar"></div>
+          <div class="emoji-input-wrap composer-emoji-wrap">
+            <textarea
+              id="composer-text"
+              class="textarea"
+              data-i18n-placeholder="composer_placeholder"
+              placeholder="Share an unfiltered thought, image, or poll with the network..."
+            ></textarea>
+            <button id="composer-emoji-btn" type="button" class="btn btn-outline btn-sm emoji-picker-trigger" data-i18n-aria="emoji_picker_label" aria-label="Choose an emoji" aria-expanded="false">😊</button>
+            <div id="composer-emoji-picker" class="emoji-picker hidden" role="group" aria-label="Choose an emoji"></div>
+          </div>
+        </div>
+
+        <div id="composer-image-preview" class="image-preview-box hidden">
+          <img id="composer-image-img" src="" alt="Preview" />
+          <div class="image-preview-meta">
+            <span id="composer-image-info"></span>
+            <button id="composer-image-remove" type="button" class="btn btn-danger btn-xs" data-i18n="delete">Delete</button>
+          </div>
+        </div>
+
+        <div id="composer-poll-builder" class="poll-builder hidden">
+          <input
+            id="poll-question-input"
+            class="input"
+            type="text"
+            maxlength="280"
+            data-i18n-placeholder="composer_poll_question_placeholder"
+            placeholder="Ask a poll question..."
+          />
+          <div id="poll-options-container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <button id="poll-add-option-btn" type="button" class="btn btn-outline btn-xs" data-i18n="composer_add_option">
+              + Add Option
+            </button>
+            <button id="poll-remove-builder-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="cancel">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div class="composer-actions">
+          <div class="composer-tools">
+            <input id="composer-image-input" type="file" accept="image/*" class="hidden" />
+            <button id="composer-image-btn" type="button" class="btn btn-outline btn-sm">
+              🖼️ <span data-i18n="composer_add_image">Photo</span>
+            </button>
+            <button id="composer-poll-toggle-btn" type="button" class="btn btn-outline btn-sm">
+              📊 <span data-i18n="composer_add_poll">Quick Poll</span>
+            </button>
+            <label class="anon-switch" for="composer-anon-checkbox" title="Publish anonymously as Anonymous Member">
+              <input id="composer-anon-checkbox" type="checkbox" class="anon-switch-input" />
+              <span class="anon-switch-track"></span>
+              <span class="anon-switch-label">🕵️ <span data-i18n="composer_anonymous_whisper">Anonymous Whisper</span></span>
+            </label>
+          </div>
+          <button id="composer-submit-btn" type="button" class="btn btn-gold" data-i18n="composer_post_btn">
+            Publish
+          </button>
+        </div>
+      </section>
+
+      <!-- Feed Sort Tabs -->
+      <div class="feed-tabs">
+        <button id="feed-tab-latest" type="button" class="tab-pill active" data-sort="latest" data-i18n="feed_tab_latest">
+          Live Feed
+        </button>
+        <button id="feed-tab-trending" type="button" class="tab-pill" data-sort="trending" data-i18n="feed_tab_trending">
+          Trending
+        </button>
+      </div>
+
+      <!-- Feed Stream -->
+      <section id="feed-list" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="card empty-state" data-i18n="loading">Loading...</div>
+      </section>
+    </main>
+
+    <!-- Right Discovery Sidebar -->
+    <aside class="right-sidebar">
+      <section class="discovery-card card">
+        <div class="discovery-header">
+          <h2 class="discovery-title" data-i18n="discovery_groups_title">Trending Groups</h2>
+          <a href="/groups.html" style="font-size: 0.8rem;" data-i18n="discovery_see_all">View all</a>
+        </div>
+        <div id="discovery-groups-list" class="discovery-list">
+          <div class="empty-state" style="padding: 12px;" data-i18n="loading">Loading...</div>
+        </div>
+      </section>
+
+      <section class="discovery-card card">
+        <div class="discovery-header">
+          <h2 class="discovery-title" data-i18n="discovery_users_title">Suggested Users</h2>
+        </div>
+        <div id="discovery-users-list" class="discovery-list">
+          <div class="empty-state" style="padding: 12px;" data-i18n="loading">Loading...</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Share Post Modal -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="share_modal_title">Share Post</h2>
+        <button id="share-cancel-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="close">Close</button>
+      </div>
+      <textarea
+        id="share-comment-input"
+        class="textarea"
+        data-i18n-placeholder="share_modal_placeholder"
+        placeholder="Add your commentary (optional)..."
+      ></textarea>
+      <div id="share-original-preview" class="shared-embed" style="margin-top: 12px;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+        <button id="share-cancel-btn-2" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="share-confirm-btn" type="button" class="btn btn-gold btn-sm" data-i18n="share_modal_submit">Share Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title"></h2>
+      </div>
+      <p id="confirm-modal-body" style="margin: 0 0 18px; color: var(--text-secondary);"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="confirm-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="btn btn-danger btn-sm" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/emoji.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

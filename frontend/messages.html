@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Secret Chats</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="messages">
+  <header class="mobile-topbar">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button id="mobile-menu-toggle" type="button" class="btn btn-outline btn-sm">☰</button>
+      <span class="brand-wordmark" style="font-size: 1.1rem;" data-i18n="brand_name">AURUM</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button id="mobile-search-trigger" type="button" class="btn btn-ghost btn-sm" aria-label="Search">🔍</button>
+      <button id="mobile-notif-trigger" type="button" class="btn btn-ghost btn-sm">
+        🔔 <span id="mobile-notif-badge" class="badge-red hidden">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Left Persistent Sidebar -->
+    <aside id="left-sidebar" class="left-sidebar card">
+      <div class="brand-crest" style="margin-bottom: 4px;">
+        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1rem;">A</div>
+        <div>
+          <div class="brand-wordmark" style="font-size: 1.15rem;" data-i18n="brand_name">AURUM</div>
+          <div class="brand-sub" data-i18n="brand_tagline">Sovereign Social</div>
+        </div>
+      </div>
+
+      <div id="global-search-wrap" class="global-search-wrap">
+        <div class="global-search-input-box">
+          <span class="global-search-icon">🔍</span>
+          <input
+            id="global-search-input"
+            class="input global-search-input"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="global_search_placeholder"
+            placeholder="Search users, groups, posts..."
+          />
+        </div>
+        <div id="global-search-results" class="global-search-results hidden"></div>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-user-avatar"></div>
+        <div class="sidebar-user-meta">
+          <div id="sidebar-user-name" class="sidebar-user-name">...</div>
+          <div class="sidebar-user-status">
+            <span class="online-dot-inline"></span>
+            <span data-i18n="online">Online</span>
+            <span id="sidebar-user-rank" class="rank-badge hidden"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="/home.html" class="nav-item" data-nav="home">
+          <span class="nav-item-left"><span class="nav-icon">🏠</span><span data-i18n="nav_home">Home</span></span>
+        </a>
+        <a href="/messages.html" class="nav-item active" data-nav="messages">
+          <span class="nav-item-left"><span class="nav-icon">💬</span><span data-i18n="nav_messenger">Messenger</span></span>
+          <span id="nav-msg-badge" class="badge-red hidden">0</span>
+        </a>
+        <a href="/groups.html" class="nav-item" data-nav="groups">
+          <span class="nav-item-left"><span class="nav-icon">🛡️</span><span data-i18n="nav_groups">Groups</span></span>
+        </a>
+        <a href="/profile.html" class="nav-item" data-nav="profile">
+          <span class="nav-item-left"><span class="nav-icon">👤</span><span data-i18n="nav_profile">Profile</span></span>
+        </a>
+
+        <div class="notif-wrapper">
+          <button id="notif-bell-btn" type="button" class="nav-item">
+            <span class="nav-item-left"><span class="nav-icon">🔔</span><span data-i18n="notifications_title">Notifications</span></span>
+            <span id="notif-badge" class="badge-red hidden">0</span>
+          </button>
+
+          <div id="notif-popover" class="notif-popover hidden">
+            <div class="notif-header">
+              <strong style="color: var(--gold-bright);" data-i18n="notifications_title">Notifications</strong>
+              <button id="notif-mark-read-btn" type="button" class="btn btn-outline btn-xs" data-i18n="notifications_mark_read">
+                Mark all read
+              </button>
+            </div>
+            <div id="notif-list" class="notif-list">
+              <div class="empty-state" data-i18n="notifications_empty">No notifications yet.</div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" type="button" class="btn btn-danger btn-sm" style="width: 100%;" data-i18n="nav_logout">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Split-Screen Secret Chats Container -->
+    <main class="card messenger-shell">
+      <!-- Left Conversation List -->
+      <section class="conv-pane">
+        <div class="conv-header">
+          <h1 class="page-title" style="font-size: 1.15rem; margin-bottom: 10px;" data-i18n="messenger_title">
+            Secret Chats
+          </h1>
+          <input
+            id="conv-search-input"
+            class="input"
+            type="text"
+            style="padding: 8px 12px; font-size: 0.86rem;"
+            data-i18n-placeholder="messenger_search_placeholder"
+            placeholder="Search conversations..."
+          />
+        </div>
+        <div id="conv-list" class="conv-list">
+          <div class="empty-state" data-i18n="loading">Loading...</div>
+        </div>
+      </section>
+
+      <!-- Right Active Chat Window -->
+      <section class="chat-pane">
+        <div id="chat-empty-state" class="empty-state" style="margin: auto; max-width: 340px;">
+          <div style="font-size: 2.4rem; margin-bottom: 10px;">🔐</div>
+          <div data-i18n="messenger_select_prompt">
+            Select a conversation to start encrypted real-time messaging.
+          </div>
+        </div>
+
+        <div id="chat-active-view" class="hidden" style="display: flex; flex-direction: column; height: 100%; min-height: 0;">
+          <header class="chat-header">
+            <div style="display: flex; align-items: center; gap: 11px;">
+              <div id="chat-peer-avatar"></div>
+              <div>
+                <a id="chat-peer-name" href="#" style="font-weight: 700; color: var(--text-primary); font-size: 1rem;">...</a>
+                <div id="chat-peer-status" style="font-size: 0.78rem; color: var(--text-muted);">...</div>
+              </div>
+            </div>
+
+            <div class="chat-header-actions">
+              <button id="chat-disappearing-toggle" type="button" class="toggle-pill">
+                <span>⏱️</span>
+                <span data-i18n="messenger_disappearing_label">Disappearing 30s</span>
+                <strong id="chat-disappearing-state">OFF</strong>
+              </button>
+              <button id="chat-clear-btn" type="button" class="btn btn-outline btn-xs" data-i18n="messenger_clear_chat">
+                Clear Chat
+              </button>
+              <button id="chat-block-btn" type="button" class="btn btn-danger btn-xs" data-i18n="btn_block_user">
+                Block User
+              </button>
+            </div>
+          </header>
+
+          <div id="chat-blocked-banner" class="error-banner hidden" style="margin: 12px 16px 0;" data-i18n="messenger_blocked_notice">
+            Messaging is unavailable because one of you has blocked the other.
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div id="chat-typing-bar" class="typing-bar hidden">
+            <span class="typing-dots"><span></span><span></span><span></span></span>
+            <span id="chat-typing-text"></span>
+          </div>
+
+          <div id="chat-image-preview" class="image-preview-box hidden" style="margin: 0 16px 8px;">
+            <img id="chat-image-img" src="" alt="Preview" style="max-height: 150px;" />
+            <div class="image-preview-meta">
+              <span id="chat-image-info"></span>
+              <button id="chat-image-remove" type="button" class="btn btn-danger btn-xs" data-i18n="delete">Delete</button>
+            </div>
+          </div>
+
+          <div id="chat-reply-preview" class="reply-quote-preview hidden">
+            <div class="reply-quote-preview-body">
+              <span id="chat-reply-author" class="reply-quote-author"></span>
+              <span id="chat-reply-snippet" class="reply-quote-snippet"></span>
+            </div>
+            <button id="chat-reply-cancel" type="button" class="btn btn-ghost btn-xs" aria-label="Cancel reply">✕</button>
+          </div>
+
+          <div id="chat-recording-bar" class="voice-recording-bar hidden">
+            <div class="voice-recording-status">
+              <span class="voice-rec-dot"></span>
+              <span>Recording Voice Note</span>
+              <strong id="chat-recording-timer">0:00</strong>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button id="chat-voice-cancel-btn" type="button" class="btn btn-ghost btn-xs">✕ Cancel</button>
+              <button id="chat-voice-send-btn" type="button" class="btn btn-gold btn-xs">✓ Send</button>
+            </div>
+          </div>
+
+          <form id="chat-composer-form" class="chat-composer">
+            <input id="chat-image-input" type="file" accept="image/*" class="hidden" />
+            <button id="chat-image-btn" type="button" class="btn btn-outline btn-sm" title="Photo">🖼️</button>
+            <button id="chat-voice-btn" type="button" class="btn btn-outline btn-sm" title="Record Voice Note">🎤</button>
+            <div class="emoji-input-wrap chat-emoji-wrap">
+              <input
+                id="chat-input"
+                class="input"
+                type="text"
+                autocomplete="off"
+                data-i18n-placeholder="messenger_input_placeholder"
+                placeholder="Write a secret message..."
+              />
+              <button id="chat-emoji-btn" type="button" class="btn btn-outline btn-sm emoji-picker-trigger" data-i18n-aria="emoji_picker_label" aria-label="Choose an emoji" aria-expanded="false">😊</button>
+              <div id="chat-emoji-picker" class="emoji-picker hidden" role="group" aria-label="Choose an emoji"></div>
+            </div>
+            <button id="chat-send-btn" type="submit" class="btn btn-gold btn-sm" data-i18n="messenger_send_btn">
+              Send
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Full view" />
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title"></h2>
+      </div>
+      <p id="confirm-modal-body" style="margin: 0 0 18px; color: var(--text-secondary);"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="confirm-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="cancel">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="btn btn-danger btn-sm" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/emoji.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

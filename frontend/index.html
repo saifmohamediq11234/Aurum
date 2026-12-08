@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Enter Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="entry">
+  <main class="entry-shell">
+    <section class="entry-card">
+      <div class="brand-crest">
+        <div class="brand-icon">A</div>
+        <div>
+          <div class="brand-wordmark" data-i18n="brand_name">AURUM</div>
+          <div class="brand-sub" data-i18n="brand_tagline">Sovereign Social &amp; Encrypted Circles</div>
+        </div>
+      </div>
+
+      <h1 class="entry-heading" data-i18n="entry_title">Enter the Circle</h1>
+      <p class="entry-subtitle" data-i18n="entry_subtitle">
+        No email. No password. Just your chosen identity.
+      </p>
+
+      <div id="entry-error" class="error-banner hidden"></div>
+
+      <form id="entry-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="entry-nickname" data-i18n="entry_nickname_label">Nickname</label>
+          <input
+            id="entry-nickname"
+            class="input"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+            data-i18n-placeholder="entry_nickname_placeholder"
+            placeholder="Choose a unique nickname (e.g. GoldenFalcon)"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="entry-recovery-code" data-i18n="entry_recovery_label">
+            Recovery Code (Optional)
+          </label>
+          <input
+            id="entry-recovery-code"
+            class="input"
+            type="text"
+            maxlength="16"
+            autocomplete="off"
+            data-i18n-placeholder="entry_recovery_placeholder"
+            placeholder="Returning from a new browser? e.g. BG-4921"
+          />
+          <div class="form-hint" data-i18n="entry_recovery_hint">
+            Leave blank to register a new nickname with a security question and answer.
+          </div>
+        </div>
+
+        <div id="entry-security-fields" class="security-fields">
+          <div class="form-group">
+            <label class="form-label" for="entry-security-question" data-i18n="security_question_label">Secret Security Question</label>
+            <select id="entry-security-question" class="select">
+              <option value="" data-i18n="security_question_choose">Choose a security question...</option>
+              <option value="favorite_number" data-i18n="security_question_fav_number">What is your favorite number?</option>
+              <option value="birth_city" data-i18n="security_question_city">What city were you born in?</option>
+              <option value="secret_code_word" data-i18n="security_question_secret_word">What is your secret code word?</option>
+              <option value="first_school" data-i18n="security_question_school">What was the name of your first school?</option>
+              <option value="first_pet" data-i18n="security_question_pet">What was the name of your first pet?</option>
+              <option value="childhood_nickname" data-i18n="security_question_nickname">What was your childhood nickname?</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="entry-security-answer" data-i18n="security_answer_label">Secret Answer</label>
+            <input id="entry-security-answer" class="input" type="password" maxlength="128" autocomplete="off" data-i18n-placeholder="security_answer_placeholder" placeholder="Enter an answer you will remember" />
+            <div class="form-hint" data-i18n="security_answer_hint">Your answer is stored as a secure one-way hash.</div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box">
+          <label class="checkbox-row" for="entry-rules-checkbox">
+            <input id="entry-rules-checkbox" type="checkbox" />
+            <span data-i18n="entry_disclaimer_text">
+              I agree to the Platform Rules: This platform bears zero responsibility for user-generated content. I commit to no bullying or harassment. Free discussion is allowed on all topics, strictly excluding terrorism.
+            </span>
+          </label>
+          <div class="rules-link-wrap">
+            <button
+              id="open-rules-btn"
+              type="button"
+              class="rules-link-btn"
+              data-i18n="entry_view_rules"
+            >
+              View Full Platform Rules
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="entry-submit-btn"
+          type="submit"
+          class="btn btn-gold"
+          style="width: 100%; padding: 12px 18px; font-size: 1rem;"
+          disabled
+          data-i18n="entry_submit_btn"
+        >
+          Enter Platform
+        </button>
+      </form>
+
+      <button id="open-forgot-modal-btn" type="button" class="entry-recover-toggle" data-i18n="security_recover_toggle">
+        Forgot Recovery Code?
+      </button>
+    </section>
+  </main>
+
+  <!-- Forgot Recovery Code Modal -->
+  <div id="forgot-recovery-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="security_recover_title">Forgot Recovery Code?</h2>
+        <button id="forgot-close-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="close">Close</button>
+      </div>
+
+      <div id="forgot-error" class="error-banner hidden"></div>
+
+      <form id="forgot-recover-form" novalidate>
+        <p class="form-hint" style="margin: 0 0 14px;" data-i18n="security_recover_hint">
+          Verify your Nickname and Secret Security Answer to sign in and reveal your Recovery Code.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="forgot-nickname" data-i18n="entry_nickname_label">Nickname</label>
+          <input
+            id="forgot-nickname"
+            class="input"
+            type="text"
+            maxlength="32"
+            autocomplete="username"
+            data-i18n-placeholder="entry_nickname_placeholder"
+            placeholder="Enter your registered nickname"
+            required
+          />
+        </div>
+
+        <div id="forgot-detected-question" class="forgot-question-box hidden"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="forgot-security-answer" data-i18n="security_answer_label">Secret Answer</label>
+          <input
+            id="forgot-security-answer"
+            class="input"
+            type="password"
+            maxlength="128"
+            autocomplete="off"
+            data-i18n-placeholder="security_answer_placeholder"
+            placeholder="Enter your secret answer"
+            required
+          />
+        </div>
+
+        <button id="forgot-submit-btn" type="submit" class="btn btn-gold" style="width: 100%;" data-i18n="security_recover_submit">
+          Verify &amp; Reveal Recovery Code
+        </button>
+      </form>
+
+      <div id="forgot-revealed-panel" class="hidden">
+        <p style="margin: 0 0 10px; color: var(--online); font-weight: 600; font-size: 0.92rem;">
+          ✓ Identity verified! You are now signed in.
+        </p>
+        <div style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" data-i18n="recovery_modal_code_label">
+          Recovery Code
+        </div>
+        <div class="recovery-code-display">
+          <span id="forgot-revealed-code" class="recovery-code-value">BG-0000</span>
+          <button id="forgot-copy-btn" type="button" class="btn btn-outline btn-sm" data-i18n="copy">Copy</button>
+        </div>
+        <button id="forgot-continue-btn" type="button" class="btn btn-gold" style="width: 100%;" data-i18n="recovery_modal_continue">
+          Continue to Home Feed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Platform Rules Modal -->
+  <div id="rules-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="entry_rules_modal_title">Platform Rules &amp; Charter</h2>
+        <button id="close-rules-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="close">Close</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.9rem;">
+        <p style="margin: 0;" data-i18n="entry_rules_p1"></p>
+        <p style="margin: 0;" data-i18n="entry_rules_p2"></p>
+        <p style="margin: 0;" data-i18n="entry_rules_p3"></p>
+        <p style="margin: 0;" data-i18n="entry_rules_p4"></p>
+      </div>
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+        <button id="accept-rules-btn" type="button" class="btn btn-gold" data-i18n="entry_rules_accept_btn">
+          Understood
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First Registration Recovery Code Modal -->
+  <div id="recovery-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="recovery_modal_title">Your Identity Is Ready</h2>
+        <button id="close-recovery-modal-btn" type="button" class="btn btn-ghost btn-xs" data-i18n="close">Close</button>
+      </div>
+      <p style="margin: 0 0 12px; color: var(--text-secondary); font-size: 0.9rem;" data-i18n="recovery_modal_subtitle">
+        Save this unique Recovery Code in a safe place. You can also recover your account with the security question and answer you chose.
+      </p>
+      <div style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" data-i18n="recovery_modal_code_label">
+        Recovery Code
+      </div>
+      <div class="recovery-code-display">
+        <span id="generated-recovery-code" class="recovery-code-value">BG-0000</span>
+        <button id="copy-recovery-btn" type="button" class="btn btn-outline btn-sm" data-i18n="copy">Copy</button>
+      </div>
+      <button
+        id="continue-platform-btn"
+        type="button"
+        class="btn btn-gold"
+        style="width: 100%; margin-top: 8px;"
+        data-i18n="recovery_modal_continue"
+      >
+        Continue to Home Feed
+      </button>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
